@@ -53,3 +53,15 @@ we redraw next argmax till we get a valid one, so that we assure we'll end up wi
 This approach makes the code smaller and easier to maintain and less memory, while the other uses more memory.
 The algorithm goes fast when the llm gives a valid token, which is what we expect, and only slow downs when
 miss guessing which should be in minority.
+
+
+
+Get a number !
+
+ok.
+
+
+While True:
+    Get a token.
+    Is it valid ? if not get a new one
+    Is it the end ? Then stop getting tokens and return the tokens
