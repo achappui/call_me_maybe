@@ -1,0 +1,55 @@
+
+
+speed_opti = Optimize response speed
+valid_sequence_opti ? = Reduces the number of tokens that can end, so enhance accuracy
+more_valid_pos_opti = don't limit number extctraction to json number extraction
+
+number:
+Expected: Valid Json formatted number
+End: Anything that gives an unvalid number
+Options:
+1. limit the allowed tokens to only the possible matching ones at each step (speed_opti, valid_sequence_opti)
+2. and/or enforce valid json format continuation (valid_sequence_opti)
+4. accept custom format number (not json) with custom restrictions (more_valid_pos_opti)
+
+String:
+Expected: valid json formatted String
+End: not escaped double quotes, no matter what's next 
+Options: 
+1. limit the allowed tokens to only the possible matching ones at each step (valid_sequence_opti)
+2. more_valid_pos_opti
+
+Boolean:
+Expected: valid json boolean pure String
+End: with e of true or false regardless of what's next
+Options:
+1. alowing 0 and 1 (more_valid_pos_opti)
+2. alowing caps/non json extraction (more_valid_pos_opti)
+
+
+How to test ?
+
+tester extracteur number:
+- test unitaires, list de tokens toute possibilite
+list [ "-", "556", ", " ] Valid -556
+list [ "-", "f" ] Invalid Won't match
+
+tester extracteur String:
+- test unitaires, list de tokens toute possibilite
+
+list [ "\"", "coucou", " et", " nice\" masse" ] <- Valid "coucou et nice"
+list [ "\"", "baba", " \et", " woul\"" ] <- Invalid because \e is not a valid json escape sequence
+
+tester extracteur Boolean:
+- test unitaires, list de tokens toute possibilite
+
+ex:
+list [ "tr", "u", "eke"] <- Valid = "true"
+list [ "True", "" ] <- Invalid because of T which is capitalized
+
+We know when a value ends when we get an invalid state.
+Instead of preparsing, storing and classifying every valid tokens at each state,
+we redraw next argmax till we get a valid one, so that we assure we'll end up with a valid token.
+This approach makes the code smaller and easier to maintain and less memory, while the other uses more memory.
+The algorithm goes fast when the llm gives a valid token, which is what we expect, and only slow downs when
+miss guessing which should be in minority.
