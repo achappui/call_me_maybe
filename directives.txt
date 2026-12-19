@@ -65,3 +65,28 @@ While True:
     Get a token.
     Is it valid ? if not get a new one
     Is it the end ? Then stop getting tokens and return the tokens
+
+
+if I want [ string, string, string]
+
+
+get_constrained_value_from_LLM get_constrained_value_from_LLM get_constrained_value_from_LLM
+
+
+choices: start with a string, with an object, with an array, with a number, with a boolean
+the LLM has to choose when to end the ones that are chosen
+{, end is }
+" end is "
+2 end is anything not a number, or ", " or "}" ?
+t
+[
+
+we can enforce though
+
+
+{"nice": "coucou"}
+["nice":, 42]
+[]
+
+
+je gere, les types suivants: object, list, boolean, number, string, 

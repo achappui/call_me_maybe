@@ -17,7 +17,9 @@ For the extractors, every token is considered as character stream. For each new 
 
 ## Deign decisions
 
-
+Lessons: Good structure for lisibility and maintability instead of performance optimisation. If optimisations were to be added, it's better to add them as an addition to the lisible structure but not as a baseline.
+I should have started implementing a recursive and comprehensive JSON LLM getter/parser, instead of focusing just on asking the LLM the less possible times. Overconsidering the performance side, because yes, LLM generation is quite a heavy task, though it led me to neglect proper code structuration and lisible and had to do multiple refactor. It's always better to try to focus on having a good modular structure first, because a messy one, will lose more time in the future.
+Considerer le retour du LLM comme un flux de chars et non comme des tokens
 
 ## Performance analysis
 
